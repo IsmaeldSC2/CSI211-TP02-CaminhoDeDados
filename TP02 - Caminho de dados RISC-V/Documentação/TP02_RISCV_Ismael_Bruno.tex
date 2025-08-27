@@ -1,0 +1,64 @@
+
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{url}
+\usepackage[utf8]{inputenc}
+
+\title{Implementação Simplificada do Caminho de Dados RISC-V}
+
+\author{Ismael dos Santos Costa (Matrícula 19.2.8190) \and Bruno José Souza (Matrícula 22.1.8176)}
+
+\address{Universidade Federal de Ouro Preto (UFOP) -- Campus João Monlevade \\
+Fundamentos de Organização e Arquitetura de Computadores -- CSI211 \\
+Prof. Racyus Delano Garcia Pacífico}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este trabalho apresenta a implementação de um caminho de dados simplificado para o processador RISC-V, de acordo com as instruções atribuídas ao Grupo 17 (lh, sh, add, or, andi, sll, bne). A implementação foi realizada em Verilog, acompanhada de simulação em testbench e execução em ambiente físico. São descritos o desenvolvimento do projeto, os resultados obtidos e as considerações finais. 
+\end{abstract}
+
+\begin{resumo}
+Este trabalho apresenta a implementação de um caminho de dados simplificado para o processador RISC-V, conforme instruções atribuídas ao Grupo 17 (lh, sh, add, or, andi, sll, bne). A implementação foi realizada em Verilog, com simulações e execução prática. São descritos o desenvolvimento, os resultados e as considerações finais do projeto.
+\end{resumo}
+
+\section{Introdução}
+O processador RISC-V é uma arquitetura de conjunto de instruções aberta que tem recebido grande destaque em projetos acadêmicos e industriais. O presente trabalho tem como objetivo a implementação de uma versão simplificada do caminho de dados, contemplando um subconjunto específico de instruções.
+
+Este trabalho prático faz parte da disciplina \textit{Fundamentos de Organização e Arquitetura de Computadores} (CSI211), sendo a segunda atividade avaliativa. O grupo responsável implementou em Verilog as instruções definidas na Tabela 1 do enunciado, correspondentes ao Grupo 17.
+
+\section{Desenvolvimento}
+A implementação iniciou-se a partir da arquitetura base apresentada no livro-texto utilizado em sala de aula. Foram implementados os módulos de memória, registradores, unidade de controle, ALU e demais componentes necessários.
+
+O subconjunto de instruções do Grupo 17 inclui:
+\begin{itemize}
+\item \textbf{lh} (load halfword)
+\item \textbf{sh} (store halfword)
+\item \textbf{add} (soma entre registradores)
+\item \textbf{or} (ou lógico)
+\item \textbf{andi} (and imediato)
+\item \textbf{sll} (shift left logical)
+\item \textbf{bne} (branch not equal)
+\end{itemize}
+
+O código foi organizado em módulos Verilog interconectados, seguindo o modelo de caminho de dados visto em aula. Um arquivo de testbench foi desenvolvido para validar o funcionamento das instruções, exibindo no terminal o conteúdo da memória e dos registradores.
+
+\section{Resultados}
+A simulação demonstrou o correto funcionamento das instruções atribuídas ao grupo. O testbench foi capaz de inicializar os registradores e a memória, executar as instruções e exibir os estados finais. 
+
+\section{Considerações Finais}
+A implementação do caminho de dados RISC-V permitiu compreender de forma prática o funcionamento de arquiteturas de processadores baseadas em RISC. O trabalho proporcionou experiência com descrição em hardware (Verilog) e reforçou a importância do testbench como ferramenta de validação.
+
+Apesar de desafios encontrados na implementação das instruções e no processo de simulação, o projeto obteve êxito e atendeu aos requisitos propostos. O estudo contribuiu significativamente para a consolidação do aprendizado na disciplina.
+
+\section{Referências}
+\begin{itemize}
+\item Patterson, D. A.; Hennessy, J. L. \textbf{Organização e Projeto de Computadores: A Interface Hardware/Software}. Elsevier, 2014.
+\item Documentação oficial do RISC-V: \url{https://riscv.org}
+\item Notas de aula da disciplina CSI211 – Fundamentos de Organização e Arquitetura de Computadores, Prof. Racyus Delano.
+\end{itemize}
+
+\end{document}

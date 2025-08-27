@@ -1,0 +1,58 @@
+
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{amsmath}
+
+\sloppy
+
+\title{Implementação de um Caminho de Dados RISC-V Simplificado (Grupo 17)}
+
+\author{Bruno Souza\thanks{CSI211 -- Fundamentos de Organização e Arquitetura de Computadores, UFOP.}}
+
+\address{Sistemas de Informação -- Campus UFOP-João Monlevade\\
+  Universidade Federal de Ouro Preto (UFOP)
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este trabalho descreve a implementação, em Verilog, de um processador RISC-V de um ciclo (single-cycle) com suporte ao subconjunto \texttt{lh, sh, add, or, andi, sll, bne}. São apresentados o caminho de dados, a estratégia de controle, os testes realizados em simulação (testbench) e o resultado obtido na memória de dados e registradores.
+\end{abstract}
+
+\begin{resumo}
+Este trabalho apresenta a implementação, em Verilog, de um caminho de dados RISC-V simplificado, contemplando as instruções do Grupo 17. A simulação imprime os 32 registradores e os primeiros 32 bytes da memória. Os resultados confirmam a funcionalidade das instruções alvo.
+\end{resumo}
+
+\section{Introdução}
+O conjunto de instruções RISC-V é uma arquitetura aberta. Este trabalho implementa um caminho de dados de um ciclo com suporte às instruções: \texttt{lh}, \texttt{sh}, \texttt{add}, \texttt{or}, \texttt{andi}, \texttt{sll} e \texttt{bne}.
+
+\section{Desenvolvimento}
+\subsection{Caminho de Dados e Controle}
+O processador é de um ciclo. A unidade de controle decodifica o campo \texttt{opcode} e \texttt{funct3/funct7} para gerar sinais de escrita de registrador, acesso à memória (meio-palavra) e seleção de fontes da ALU. A ALU implementa operações \texttt{add}, \texttt{or}, \texttt{sll} e \texttt{and} (esta última utilizada por \texttt{andi}). O desvio condicional \texttt{bne} utiliza a comparação \texttt{rs1 != rs2}.
+
+\subsection{Memórias}
+A memória de instruções é indexada por palavras e inicializada com o programa de teste (\texttt{asm/program.hex}). A memória de dados é endereçada por bytes e suporta leituras/escritas de meio-palavra em endianness \textit{little-endian}. Ambos os módulos usam \texttt{\$readmemh}.
+
+\subsection{Testbench}
+O testbench gera o clock, libera o reset e executa ciclos suficientes para completar o programa. Ao final, invoca \texttt{dump()} do banco de registradores e \texttt{dump32()} da memória de dados, exibindo os primeiros 32 bytes.
+
+\section{Resultados}
+Com \texttt{DMEM[0..1]} inicializados com \texttt{0x0007}, o programa executa: carrega o valor 7 em \texttt{x1}, propaga-o, realiza operações lógicas e aritméticas, e armazena \texttt{0x000E} nas posições \texttt{2..3} e \texttt{4..5}. A saída do simulador (Icarus Verilog) apresenta os registradores e a memória conforme esperado.
+
+\section{Conclusões}
+Foi implementado um caminho de dados RISC-V funcional para o subconjunto do Grupo 17. Como trabalhos futuros, pode-se adicionar suporte a \texttt{lw/sw}, \texttt{addi}, e sinais de exceção.
+
+\bibliographystyle{sbc}
+\begin{thebibliography}{99}
+\bibitem{riscv-spec} The RISC-V Instruction Set Manual, Volume I: User-Level ISA.
+\bibitem{patterson} Patterson, D.; Hennessy, J. \textit{Computer Organization and Design RISC-V Edition}.
+\end{thebibliography}
+
+\end{document}
